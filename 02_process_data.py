@@ -1,11 +1,11 @@
-import os
 import glob
+import os
 import re
-import pyexcel
+
 import polars as pl
+import pyexcel
 
-
-RE_YEAR = re.compile("([0-9]{4})", re.M)
+RE_YEAR = re.compile("([0-9]{4})", re.MULTILINE)
 DTYPES = {
     "make": pl.Categorical,
     "model": pl.Categorical,
@@ -70,9 +70,7 @@ def main():
         print(f"procesing {fn}")
         book = pyexcel.get_book(file_name=fn)
         for sheet in list(book)[1:]:
-            if sheet[0, 0] != "Merkki":
-                continue
-            elif sheet[1, 0] == "":
+            if sheet[0, 0] != "Merkki" or sheet[1, 0] == "":
                 continue
             elif sheet[1, 0] != "Märke":
                 transfer_2021_feb_sheet(sheet, table)

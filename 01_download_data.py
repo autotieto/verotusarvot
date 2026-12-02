@@ -1,13 +1,13 @@
-import httpx
 import argparse
-from bs4 import BeautifulSoup as soup
+import hashlib
 import re
 from urllib.parse import urljoin
-import hashlib
 
+import httpx
+from bs4 import BeautifulSoup as soup
 
 URL = "https://www.vero.fi/henkiloasiakkaat/omaisuus/autovero/autoveron-maara/ajoneuvojen-sovellettuja-verotusarvoja/"
-RE_YEAR = re.compile("([0-9]{4})", re.M)
+RE_YEAR = re.compile("([0-9]{4})", re.MULTILINE)
 
 
 def parse_args():
